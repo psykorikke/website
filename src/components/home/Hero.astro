@@ -6,35 +6,38 @@ import { site } from '../../config/site';
 import portraet from '../../assets/images/portraet/rikke.jpg';
 ---
 
-<!-- Light ice-blue hero with navy text and a round portrait (right of the text from lg, below it on smaller screens). -->
+<!-- Light ice-blue hero with navy text and a round portrait, always to the right of the text:
+     phones: a smaller circle floated right of the intro text (text wraps around it);
+     md and up: beside the whole text block, vertically centred. -->
 <section class="bg-gradient-to-b from-ice-100 to-ice-50">
-  <div class="container-site grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
-    <div class="max-w-3xl">
+  <div class="container-site py-14 md:py-20">
+    <div class="relative md:min-h-48 md:pr-56 lg:min-h-60 lg:pr-72 xl:min-h-80 xl:pr-[23rem]">
       <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ice-700">
         {site.ownerTitle} {site.owner}
       </p>
-      <h1 class="text-[1.6rem] leading-tight text-navy-900 min-[380px]:text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl">
+      <h1 class="text-[1.6rem] leading-tight text-navy-900 min-[380px]:text-3xl sm:text-4xl md:text-[2rem] lg:text-[2.6rem] xl:text-5xl">
         <span class="block">Psykologi med blik for</span>
         <span class="block">særlige belastninger i</span>
         <span class="block whitespace-nowrap text-ice-600">mentale højrisikoerhverv</span>
       </h1>
-      <p class="mt-6 text-base text-navy-600 sm:text-lg">
+
+      <div class="float-right mt-6 ml-4 aspect-square w-24 overflow-hidden rounded-full [shape-margin:0.75rem] [shape-outside:circle(50%)] min-[380px]:w-28 sm:w-36 md:absolute md:top-1/2 md:right-0 md:float-none md:m-0 md:w-48 md:-translate-y-1/2 lg:w-60 xl:w-80">
+        <Image
+          src={portraet}
+          alt={`Portræt af ${site.ownerTitle.toLowerCase()} ${site.owner}`}
+          widths={[240, 360, 480, 640, 832]}
+          sizes="(min-width: 1280px) 320px, (min-width: 1024px) 240px, (min-width: 768px) 192px, (min-width: 640px) 144px, 112px"
+          quality={90}
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full origin-[50%_45%] scale-[1.2] object-cover"
+          style="object-position: 50% 36%"
+        />
+      </div>
+
+      <p class="mt-6 max-w-3xl text-base text-navy-600 sm:text-lg">
         Oplæg og workshops for kollega- og ledergrupper om mennesket på arbejdspladsen. Gennem et vidensrum, et praksisrum og et refleksionsrum bliver I klogere på jeres samspil og står stærkere sammen.
       </p>
-    </div>
-
-    <div class="aspect-square w-48 shrink-0 overflow-hidden rounded-full sm:w-56 lg:w-64 xl:w-80">
-      <Image
-        src={portraet}
-        alt={`Portræt af ${site.ownerTitle.toLowerCase()} ${site.owner}`}
-        widths={[240, 360, 480, 640, 832]}
-        sizes="(min-width: 1280px) 320px, (min-width: 1024px) 256px, (min-width: 640px) 224px, 192px"
-        quality={90}
-        loading="eager"
-        fetchpriority="high"
-        class="h-full w-full origin-[50%_45%] scale-[1.2] object-cover"
-        style="object-position: 50% 36%"
-      />
     </div>
   </div>
 </section>
